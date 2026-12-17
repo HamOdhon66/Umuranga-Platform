@@ -1,0 +1,24 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Edit worker profile | UMURANGA{% endblock %}
+{% block content %}
+<section class="form-page wrap">
+  <a class="back-link" href="{% url 'dashboard' %}">← Back to dashboard</a>
+  <div class="form-page-card">
+    <span class="eyebrow">SHOW YOUR COMMUNITY WHAT YOU DO</span>
+    <h1>Edit your worker profile.</h1>
+    <p class="muted">Keep your services, experience and availability up to date.</p>
+    <form method="post" class="form-stack">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field {% if field.name == 'categories' %}category-field{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {% if field.name == 'categories' %}<div class="checkbox-list">{{ field }}</div>{% else %}{{ field }}{% endif %}
+          {% if field.help_text %}<span class="field-hint">{{ field.help_text }}</span>{% endif %}
+          {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="button" type="submit">Save profile <span>↗</span></button>
+    </form>
+  </div>
+</section>
+{% endblock %}
